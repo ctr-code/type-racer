@@ -88,21 +88,70 @@
         ]
     }
 
+    let startButton,
+        stopButton,
+        difficultySelect,
+        challenge,
+        response,
+        startTime;
+
     document.addEventListener("DOMContentLoaded", function () {
-        document.getElementById("difficulty").addEventListener("input", chooseSentence);
+        startButton = document.getElementById("start-test");
+        stopButton = document.getElementById("stop-test");
+        difficultySelect = document.getElementById("difficulty");
+        challenge = document.getElementById("challenge");
+        response = document.getElementById("response");
+
+        difficultySelect.addEventListener("input", chooseSentence);
+        startButton.addEventListener("click", startTest);
+        stopButton.addEventListener("click", stopTest);
+        response.addEventListener("keydown", function (e) {
+            if (!e.shiftKey && !e.ctrlKey && !e.altKey && e.key === "Enter") {
+                stopTest();
+            }
+        });
 
         chooseSentence();
     });
 
     function currentDifficulty() {
-        return document.getElementById("difficulty").value;
+        return difficultySelect.value;
     }
 
     function chooseSentence() {
         const difficulty = currentDifficulty();
         const ss = sentences[difficulty];
         const index = Math.floor(Math.random() * ss.length);
-        document.getElementById("challenge").innerText = ss[index];
+        challenge.innerText = ss[index];
+    }
+
+    function startTest() {
+        startButton.disabled = true;
+        stopButton.disabled = false;
+        difficultySelect.disabled = true;
+        response.value = "";
+        response.disabled = false;
+        response.focus();
+        startTime = Date.now();
+    }
+
+    function stopTest() {
+        const elapsedSeconds = (Date.now() - startTime) / 1000;
+        const elapsedMinutes = elapsedSeconds / 60;
+
+        const segmenter = new Intl.Segmenter("en", { granularity: "word" });
+        const words = Array.from(segmenter.segment(challenge.innerText)).filter((item) => item.isWordLike);
+        const wordCount = words.length;
+        const wpm = wordCount / elapsedMinutes;
+
+        document.getElementById("results-level").innerText = currentDifficulty();
+        document.getElementById("results-time").innerText = elapsedSeconds.toFixed(2) + "s";
+        document.getElementById("results-wpm").innerText = wpm.toFixed(2);
+
+        startButton.disabled = false;
+        stopButton.disabled = true;
+        difficultySelect.disabled = false;
+        response.disabled = true;
     }
 
 })();

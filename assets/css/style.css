@@ -30,13 +30,17 @@ h1 {
     box-shadow: var(--highlight-colour) 0px 0px 6px;
 }
 
+#results-level {
+    text-transform: capitalize;
+}
+
 .btn-outline-primary {
     border-color: var(--highlight-colour);
     border-width: 2px;
     color: black;
 }
 
-.btn-outline-primary.disabled {
+.btn-outline-primary:disabled {
     border-color: var(--highlight-colour);
     border-width: 2px;
     color: #666;
