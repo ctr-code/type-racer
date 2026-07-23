@@ -90,6 +90,7 @@
 
     let startButton,
         stopButton,
+        retryButton,
         difficultySelect,
         challenge,
         response,
@@ -98,6 +99,7 @@
     document.addEventListener("DOMContentLoaded", function () {
         startButton = document.getElementById("start-test");
         stopButton = document.getElementById("stop-test");
+        retryButton = document.getElementById("retry-test");
         difficultySelect = document.getElementById("difficulty");
         challenge = document.getElementById("challenge");
         response = document.getElementById("response");
@@ -105,6 +107,7 @@
         difficultySelect.addEventListener("input", chooseSentence);
         startButton.addEventListener("click", startTest);
         stopButton.addEventListener("click", stopTest);
+        retryButton.addEventListener("click", retryTest);
         response.addEventListener("keydown", function (e) {
             if (!e.shiftKey && !e.ctrlKey && !e.altKey && e.key === "Enter") {
                 stopTest();
@@ -125,12 +128,17 @@
         challenge.innerText = ss[index];
     }
 
+    function enableControls(testing) {
+        startButton.disabled = testing;
+        stopButton.disabled = !testing;
+        retryButton.disabled = testing;
+        difficultySelect.disabled = testing;
+        response.disabled = !testing;
+    }
+
     function startTest() {
-        startButton.disabled = true;
-        stopButton.disabled = false;
-        difficultySelect.disabled = true;
+        enableControls(true);
         response.value = "";
-        response.disabled = false;
         response.focus();
         startTime = Date.now();
     }
@@ -148,10 +156,10 @@
         document.getElementById("results-time").innerText = elapsedSeconds.toFixed(2) + "s";
         document.getElementById("results-wpm").innerText = wpm.toFixed(2);
 
-        startButton.disabled = false;
-        stopButton.disabled = true;
-        difficultySelect.disabled = false;
-        response.disabled = true;
+        enableControls(false);
     }
 
+    function retryTest() {
+        chooseSentence();
+    }
 })();
