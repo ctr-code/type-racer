@@ -36,6 +36,12 @@ h1 {
     color: black;
 }
 
+.btn-outline-primary.disabled {
+    border-color: var(--highlight-colour);
+    border-width: 2px;
+    color: #666;
+}
+
 .btn-outline-primary:hover {
     border-color: var(--highlight-colour);
     background-color: var(--highlight-colour);
