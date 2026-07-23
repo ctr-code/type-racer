@@ -1,0 +1,18 @@
+:root {
+    --primary-font: "Nunito", sans-serif;
+    --secondary-font: "Alegreya", serif;
+    --background-colour: #ff8400; /* orange */
+}
+
+body {
+    font-family: var(--primary-font);
+}
+
+header {
+    background-color: var(--background-colour);
+}
+
+h1 {
+    color: white;
+    font-family: var(--secondary-font);
+}
