@@ -23,7 +23,7 @@
 </head>
 
 <body>
-    <header class="container py-4">
+    <header class="container-fluid py-4">
         <div class="row">
             <div class="col-12 text-center">
                 <h1>Type Racer</h1>
@@ -32,8 +32,34 @@
         </div>
     </header>
 
-    <main>
-
+    <main class="container">
+        <div class="row align-items-start py-4">
+            <div id="test-area" class="col-12 col-md-8">
+                <div class="input-group">
+                    <div class="input-group-text" id="difficulty-label">Select Difficulty</div>
+                    <select class="form-select" aria-labelledby="difficulty-label">
+                        <option value="1">Easy</option>
+                        <option value="2">Medium</option>
+                        <option value="3">Hard</option>
+                    </select>
+                </div>
+                <label for="challenge" class="fs-4">Test your typing speed by typing the text shown below:</label>
+                <p id="challenge" class="border p-2">The cat sat on the mat.</p>
+                <textarea id="response" rows="5" placeholder="Click the start button to begin the test" disabled
+                    class="p-2"></textarea>
+                <div class="text-center">
+                    <button class="btn btn-outline-primary mx-1">Start</button>
+                    <button class="btn btn-outline-primary mx-1">Stop</button>
+                    <button class="btn btn-outline-primary mx-1">Retry</button>
+                </div>
+            </div>
+            <div id="results" class="col-12 col-md-4 py-4 text-center">
+                <h2>Results</h2>
+                <p class="mt-4">Level: <span id="results-level">Easy</span></p>
+                <p>Time: <span id="results-time">0s</span></p>
+                <p>WPM: <span id="results-wpm">0</span></p>
+            </div>
+        </div>
     </main>
 
     <!-- Load the project javascript -->

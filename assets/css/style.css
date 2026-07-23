@@ -1,7 +1,7 @@
 :root {
     --primary-font: "Nunito", sans-serif;
     --secondary-font: "Alegreya", serif;
-    --background-colour: #ff8400; /* orange */
+    --highlight-colour: #ff8400; /* orange */
 }
 
 body {
@@ -9,10 +9,35 @@ body {
 }
 
 header {
-    background-color: var(--background-colour);
+    background-color: var(--highlight-colour);
 }
 
 h1 {
     color: white;
     font-family: var(--secondary-font);
+}
+
+#test-area>* {
+    margin-bottom: 1rem;
+}
+
+#response {
+    width: 100%;
+    resize: none;
+}
+
+#results {
+    box-shadow: var(--highlight-colour) 0px 0px 6px;
+}
+
+.btn-outline-primary {
+    border-color: var(--highlight-colour);
+    border-width: 2px;
+    color: black;
+}
+
+.btn-outline-primary:hover {
+    border-color: var(--highlight-colour);
+    background-color: var(--highlight-colour);
+    color: white;
 }
