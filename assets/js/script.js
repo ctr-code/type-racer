@@ -89,6 +89,20 @@
     }
 
     document.addEventListener("DOMContentLoaded", function () {
+        document.getElementById("difficulty").addEventListener("input", chooseSentence);
+
+        chooseSentence();
     });
+
+    function currentDifficulty() {
+        return document.getElementById("difficulty").value;
+    }
+
+    function chooseSentence() {
+        const difficulty = currentDifficulty();
+        const ss = sentences[difficulty];
+        const index = Math.floor(Math.random() * ss.length);
+        document.getElementById("challenge").innerText = ss[index];
+    }
 
 })();
