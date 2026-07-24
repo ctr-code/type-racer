@@ -27,10 +27,38 @@
         <div class="row">
             <div class="col-12 text-center">
                 <h1>Type Racer</h1>
-                <button class="btn btn-light mt-4">Instructions</button>
+                <button class="btn btn-light mt-4" data-bs-toggle="modal"
+                    data-bs-target="#instructions-modal">Instructions</button>
             </div>
         </div>
     </header>
+
+    <!-- Modal created by copilot with the following prompt: -->
+    <!-- Add a bootstrap modal with instructions for this typing app.  The
+         modal should be displayed when the Instructions button is pressed.
+    -->
+    <div class="modal fade" id="instructions-modal" tabindex="-1" aria-labelledby="instructions-modal-label"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="instructions-modal-label">How to use Type Racer</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ol class="mb-0">
+                        <li>Select a difficulty level from the dropdown.</li>
+                        <li>Read the sentence shown in the test box.</li>
+                        <li>Type the sentence exactly as it appears in the textarea.</li>
+                        <li>Press Enter when you finish, and your speed results will appear in the Results panel.</li>
+                    </ol>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Got it</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <main class="container">
         <div class="row align-items-start py-4">
