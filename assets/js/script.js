@@ -88,26 +88,20 @@
         ]
     }
 
-    let startButton,
-        stopButton,
-        retryButton,
+    let retryButton,
         difficultySelect,
         challenge,
         response,
         startTime;
 
     document.addEventListener("DOMContentLoaded", function () {
-        startButton = document.getElementById("start-test");
-        stopButton = document.getElementById("stop-test");
         retryButton = document.getElementById("retry-test");
         difficultySelect = document.getElementById("difficulty");
         challenge = document.getElementById("challenge");
         response = document.getElementById("response");
 
-        difficultySelect.addEventListener("input", chooseSentence);
-        startButton.addEventListener("click", startTest);
-        stopButton.addEventListener("click", stopTest);
-        retryButton.addEventListener("click", retryTest);
+        difficultySelect.addEventListener("input", prepareTest);
+        retryButton.addEventListener("click", prepareTest);
         response.addEventListener("keydown", function (e) {
             if (!e.shiftKey && !e.ctrlKey && !e.altKey && e.key === "Enter") {
                 stopTest();
@@ -130,17 +124,12 @@
     }
 
     function enableControls(testing) {
-        startButton.disabled = testing;
-        stopButton.disabled = !testing;
         retryButton.disabled = testing;
         difficultySelect.disabled = testing;
-        response.disabled = !testing;
     }
 
     function startTest() {
         enableControls(true);
-        response.value = "";
-        response.focus();
         startTime = Date.now();
     }
 
@@ -158,13 +147,21 @@
         document.getElementById("results-wpm").innerText = wpm.toFixed(2);
 
         enableControls(false);
+        response.disabled = true;
     }
 
-    function retryTest() {
+    function prepareTest() {
         chooseSentence();
+        retryButton.disabled = true;
+        response.value = "";
+        response.disabled = false;
+        response.focus();
     }
 
     function responseChanged() {
+        if (!difficultySelect.disabled) {
+            startTest();
+        }
         challenge.innerHTML = highlightSentence(challenge.textContent, response.value);
     }
 
