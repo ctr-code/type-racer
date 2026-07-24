@@ -113,6 +113,7 @@
                 stopTest();
             }
         });
+        response.addEventListener("input", responseChanged);
 
         chooseSentence();
     });
@@ -161,5 +162,39 @@
 
     function retryTest() {
         chooseSentence();
+    }
+
+    function responseChanged() {
+        challenge.innerHTML = highlightSentence(challenge.textContent, response.value);
+    }
+
+    // Created by copilot with this prompt:
+    /* Don't look at the project.  Write a js function that takes two strings.
+       The first is an example sentence.  The second is a user's attempt to
+       type that sentence. The result is a string containing html.  It has the
+       example sentence with each word marked up to indicate if it was typed
+       correctly or incorrectly.  Words that haven't been typed yet should be
+       included but should not be marked up.
+    */
+   // I renamed the html classes.
+    function highlightSentence(example, attempt) {
+        const exampleWords = example.split(/\s+/);
+        const attemptWords = attempt.split(/\s+/);
+
+        return exampleWords
+            .map((word, index) => {
+                const typedWord = attemptWords[index];
+
+                if (typedWord === undefined) {
+                    return word;
+                }
+
+                const isCorrect = typedWord === word;
+
+                return isCorrect
+                    ? `<span class="word-right">${word}</span>`
+                    : `<span class="word-wrong">${word}</span>`;
+            })
+            .join(" ");
     }
 })();

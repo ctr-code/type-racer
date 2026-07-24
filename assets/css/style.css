@@ -34,6 +34,14 @@ h1 {
     text-transform: capitalize;
 }
 
+.word-right {
+    color: blue;
+}
+
+.word-wrong {
+    color: red;
+}
+
 .btn-outline-primary {
     border-color: var(--highlight-colour);
     border-width: 2px;
